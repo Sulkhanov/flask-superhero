@@ -1,124 +1,122 @@
 {% extends "base.html" %}
-
 {% block title %}Avengers — Earth's Mightiest Heroes{% endblock %}
 
 {% block content %}
 
-<!-- ===== Hero Banner ===== -->
-<section class="avengers-banner">
-  <div class="container banner-content py-5">
-    <p class="banner-tagline mb-2">
-      <i class="bi bi-shield-fill me-2" style="color:#E8171F;"></i>Marvel Cinematic Universe
+{# ===== Hero banner ===== #}
+<section class="home-banner">
+  <div class="banner-inner container">
+    <p class="banner-eyebrow">
+      <i class="bi bi-shield-fill me-2"></i>Marvel Cinematic Universe
     </p>
-    <h1 class="avengers-logo-text">
-      Earth's<br><span>Mightiest</span> Heroes
+
+    <h1 class="banner-title">
+      Earth's<br><span class="accent">Mightiest</span><br>Heroes
     </h1>
-    <div class="banner-divider"></div>
-    <p class="lead mb-5" style="color:rgba(255,255,255,0.6); max-width:560px; margin:0 auto 2rem;">
-      Six extraordinary individuals united against threats no single hero could withstand.
-      Assembled. Unstoppable. The Avengers.
+
+    <div class="banner-rule"></div>
+
+    <p class="banner-sub">
+      Six extraordinary individuals — assembled to face the threats
+      no single hero could withstand.
     </p>
-    <a href="{{ url_for('superheroes.hero_list') }}"
-       class="btn-avenger-solid me-3">
-      <i class="bi bi-people-fill me-2"></i>Meet the Avengers
-    </a>
-    <a href="{{ url_for('superheroes.hero_detail', slug='iron-man') }}"
-       class="btn-avenger">
-      <i class="bi bi-arrow-right me-1"></i>Start with Iron Man
-    </a>
+
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="{{ url_for('superheroes.hero_list') }}" class="btn-red">
+        <i class="bi bi-people-fill"></i> Meet the Avengers
+      </a>
+      <a href="{{ url_for('superheroes.hero_detail', slug='iron-man') }}"
+         class="btn-outline-red">
+        <i class="bi bi-arrow-right"></i> Start with Iron Man
+      </a>
+    </div>
+
+    <div class="mt-5">
+      <span class="hw-badge">
+        <span class="hw-dot"></span>
+        Flask running &mdash;
+        <code style="color:#ccc; font-size:.75rem;">/ route active</code>
+      </span>
+    </div>
   </div>
 </section>
 
-<!-- ===== Stats Strip ===== -->
+{# ===== Stats strip ===== #}
 <section class="stats-strip">
-  <div class="container">
+  <div class="container-fluid px-0">
     <div class="row g-0">
       <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">6</div>
-          <div class="stat-label">Avengers</div>
+        <div class="stat-block">
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Avengers</div>
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">35+</div>
-          <div class="stat-label">Abilities</div>
+        <div class="stat-block">
+          <div class="stat-num">35+</div>
+          <div class="stat-lbl">Abilities</div>
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">2</div>
-          <div class="stat-label">Universes</div>
+        <div class="stat-block">
+          <div class="stat-num">2</div>
+          <div class="stat-lbl">Universes</div>
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">&#8734;</div>
-          <div class="stat-label">Lives Saved</div>
+        <div class="stat-block">
+          <div class="stat-num">&infin;</div>
+          <div class="stat-lbl">Lives Saved</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Flask Quickstart Confirmation ===== -->
-<section class="py-5" style="background:#111;">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-6">
-        <div class="text-center p-4 rounded-3" style="background:#161616; border:1px solid #2a2a2a;">
-          <i class="bi bi-check-circle-fill fs-1 mb-3 d-block" style="color:#1E8449;"></i>
-          <h2 class="h5 fw-bold text-white mb-2">Hello, World!</h2>
-          <p class="mb-0" style="color:#888; font-size:0.9rem;">
-            Flask is running. This is the
-            <code style="background:#222; color:#E8171F; padding:1px 5px; border-radius:3px;">/</code>
-            route. Blueprint registered at
-            <code style="background:#222; color:#E8171F; padding:1px 5px; border-radius:3px;">/superheroes</code>.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{# ===== Featured Avengers ===== #}
+<section class="py-5" style="background:var(--bg);">
+  <div class="container py-3">
 
-<!-- ===== Avenger Highlights (3 featured cards) ===== -->
-<section class="py-5" style="background:var(--dark-bg);">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="section-title">
-        Featured <span>Avengers</span>
-      </h2>
-      <small class="red-line"></small>
+    <div class="section-header">
+      <p class="section-eyebrow">
+        <i class="bi bi-stars me-1"></i>Assembled &amp; Ready
+      </p>
+      <h2 class="section-title">Featured <span class="accent">Avengers</span></h2>
+      <span class="section-rule"></span>
     </div>
-    <div class="row g-4 justify-content-center">
-      {% set featured = ['iron-man', 'thor', 'captain-america'] %}
-      {% for slug in featured %}
+
+    <div class="row g-4">
+      {% for slug in ['iron-man', 'thor', 'captain-america'] %}
       {% set hero = heroes_data[slug] %}
       <div class="col-sm-6 col-lg-4">
-        <div class="hero-card h-100">
-          <div class="hero-card-img-wrap">
+        <div class="hero-card" style="--card-accent: {{ hero.color }};">
+          <div class="card-img-area">
             <img src="{{ url_for('static', filename=hero.image) }}"
                  alt="{{ hero.image_alt }}" loading="lazy" />
-            <div class="card-overlay"></div>
+            <div class="card-img-overlay">
+              <div class="card-hero-name">{{ hero.name }}</div>
+              <div class="card-hero-alias">{{ hero.real_name }}</div>
+            </div>
           </div>
-          <div class="card-body">
-            <div class="card-name">{{ hero.name }}</div>
-            <div class="card-alias">{{ hero.real_name }}</div>
-            <p class="card-desc">{{ hero.description[:130] }}…</p>
+          <div class="card-body-area">
+            <div class="card-tagline">{{ hero.tagline }}</div>
+            <p class="card-desc">{{ hero.description[:120] }}…</p>
             <a href="{{ url_for('superheroes.hero_detail', slug=hero.slug) }}"
-               class="btn-avenger w-100 text-center">
-              <i class="bi bi-arrow-right-circle me-1"></i>View Profile
+               class="btn-red w-100 justify-content-center">
+              <i class="bi bi-arrow-right-circle"></i> View Profile
             </a>
           </div>
         </div>
       </div>
       {% endfor %}
     </div>
+
     <div class="text-center mt-5">
-      <a href="{{ url_for('superheroes.hero_list') }}" class="btn-avenger-solid">
-        <i class="bi bi-grid-fill me-2"></i>See All Six Avengers
+      <a href="{{ url_for('superheroes.hero_list') }}" class="btn-outline-red">
+        <i class="bi bi-grid-fill"></i> See All Six Avengers
       </a>
     </div>
+
   </div>
 </section>
 
