@@ -1,0 +1,85 @@
+/* ===== Global ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===== Hero Banner ===== */
+.hero-banner {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a237e 50%, #0d0d0d 100%);
+  min-height: 60vh;
+}
+
+/* ===== Stat Cards ===== */
+.stat-card {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Hero Cards ===== */
+.hero-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12) !important;
+}
+
+.card-header-custom {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 140px;
+}
+
+.hero-icon {
+  font-size: 4.5rem;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+
+/* ===== Hero Detail ===== */
+.hero-detail-icon-wrap {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.hero-detail-icon {
+  font-size: 7rem;
+  filter: drop-shadow(0 2px 12px rgba(0,0,0,0.5));
+}
+
+/* ===== Powers List ===== */
+.powers-list .list-group-item {
+  background: transparent;
+  font-size: 0.95rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+/* ===== Footer ===== */
+.footer {
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== Responsive tweaks ===== */
+@media (max-width: 576px) {
+  .hero-banner {
+    min-height: 50vh;
+  }
+
+  .hero-detail-icon {
+    font-size: 5rem;
+  }
+}

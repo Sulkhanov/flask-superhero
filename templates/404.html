@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Hero Not Found{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+  <i class="bi bi-question-circle display-1 text-warning mb-3 d-block"></i>
+  <h1 class="display-4 fw-bold">404 — Hero Not Found</h1>
+  <p class="lead text-muted mb-4">
+    This superhero doesn't exist in our universe. Even our best detectives couldn't track them down.
+  </p>
+  <a href="{{ url_for('superheroes.hero_list') }}" class="btn btn-dark btn-lg">
+    <i class="bi bi-arrow-left me-2"></i>Return to Hero Roster
+  </a>
+</div>
+{% endblock %}
