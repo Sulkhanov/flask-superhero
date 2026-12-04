@@ -1,16 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}404 — Hero Not Found{% endblock %}
+{% block title %}404 — Avenger Not Found{% endblock %}
 
 {% block content %}
-<div class="container py-5 text-center">
-  <i class="bi bi-question-circle display-1 text-warning mb-3 d-block"></i>
-  <h1 class="display-4 fw-bold">404 — Hero Not Found</h1>
-  <p class="lead text-muted mb-4">
-    This superhero doesn't exist in our universe. Even our best detectives couldn't track them down.
-  </p>
-  <a href="{{ url_for('superheroes.hero_list') }}" class="btn btn-dark btn-lg">
-    <i class="bi bi-arrow-left me-2"></i>Return to Hero Roster
-  </a>
+<div class="page-404">
+  <div class="container text-center py-5">
+    <div class="error-code mb-2">404</div>
+    <h1 class="h3 fw-bold text-white mb-3">Avenger Not Found</h1>
+    <p class="mb-5" style="color:#888; max-width:400px; margin:0 auto 2rem;">
+      Even S.H.I.E.L.D. couldn't locate this hero. They may be on a classified mission —
+      or they simply don't exist.
+    </p>
+    <a href="{{ url_for('superheroes.hero_list') }}" class="btn-avenger-solid">
+      <i class="bi bi-arrow-left me-2"></i>Return to Avengers Roster
+    </a>
+  </div>
 </div>
 {% endblock %}

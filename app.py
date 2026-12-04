@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from superheroes import superheroes_bp
+from superheroes import superheroes_bp, HEROES
 
 app = Flask(__name__)
 app.register_blueprint(superheroes_bp)
@@ -7,7 +7,7 @@ app.register_blueprint(superheroes_bp)
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html', heroes_data=HEROES)
 
 
 @app.errorhandler(404)

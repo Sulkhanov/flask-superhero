@@ -1,40 +1,53 @@
 {% extends "base.html" %}
 
-{% block title %}Superheroes — Superhero Universe{% endblock %}
+{% block title %}The Avengers — Earth's Mightiest Heroes{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-  <div class="text-center mb-5">
-    <i class="bi bi-people-fill display-4 text-warning mb-2 d-block"></i>
-    <h1 class="fw-bold">Earth's Mightiest Heroes</h1>
-    <p class="text-muted lead">Five legendary champions standing between order and chaos.</p>
-  </div>
 
-  <div class="row g-4">
-    {% for hero in heroes %}
-    <div class="col-sm-6 col-lg-4">
-      <div class="card hero-card h-100 border-0 shadow-sm">
-        <div class="card-header-custom d-flex align-items-center justify-content-center py-4">
-          <i class="bi {{ hero.icon }} hero-icon" style="color: {{ hero.icon_color }};"></i>
-        </div>
-        <div class="card-body d-flex flex-column">
-          <h5 class="card-title fw-bold mb-0">{{ hero.name }}</h5>
-          <p class="text-muted small mb-2">
-            <i class="bi bi-person-fill me-1"></i>{{ hero.real_name }}
-          </p>
-          <p class="card-text flex-grow-1 text-secondary small">
-            {{ hero.description[:160] }}…
-          </p>
-          <div class="mt-3">
+<!-- Page header -->
+<section class="py-5" style="background:linear-gradient(180deg,#0d0000 0%,var(--dark-bg) 100%);">
+  <div class="container text-center pt-3">
+    <p class="mb-2" style="color:#E8171F; font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; font-weight:700;">
+      <i class="bi bi-shield-fill me-2"></i>Marvel Cinematic Universe
+    </p>
+    <h1 class="section-title mb-2">
+      The <span>Avengers</span>
+    </h1>
+    <small class="red-line d-block mb-3"></small>
+    <p style="color:#888; max-width:520px; margin:0 auto; font-size:0.95rem;">
+      Six extraordinary individuals — assembled to face the threats no single hero could withstand.
+    </p>
+  </div>
+</section>
+
+<!-- Hero grid -->
+<section class="py-5" style="background:var(--dark-bg);">
+  <div class="container">
+    <div class="row g-4">
+      {% for hero in heroes %}
+      <div class="col-sm-6 col-lg-4">
+        <div class="hero-card h-100">
+          <div class="hero-card-img-wrap">
+            <img src="{{ url_for('static', filename=hero.image) }}"
+                 alt="{{ hero.image_alt }}" loading="lazy" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">{{ hero.name }}</div>
+            <div class="card-alias">
+              <i class="bi bi-person-fill me-1"></i>{{ hero.real_name }}
+            </div>
+            <p class="card-desc">{{ hero.description[:145] }}…</p>
             <a href="{{ url_for('superheroes.hero_detail', slug=hero.slug) }}"
-               class="btn btn-dark w-100">
-              <i class="bi bi-arrow-right-circle me-1"></i>View Profile
+               class="btn-avenger d-block text-center">
+              <i class="bi bi-arrow-right-circle me-1"></i>View Details
             </a>
           </div>
         </div>
       </div>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
-</div>
+</section>
+
 {% endblock %}

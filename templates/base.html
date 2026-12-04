@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}Superhero Universe{% endblock %}</title>
+  <title>{% block title %}Avengers — Earth's Mightiest Heroes{% endblock %}</title>
 
   <!-- Bootstrap 5 CSS -->
   <link rel="stylesheet"
@@ -15,25 +15,26 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-  <!-- Custom CSS -->
+  <!-- Avengers Custom CSS -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-avengers sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
-        <i class="bi bi-shield-shaded me-2 text-warning"></i>Superhero Universe
+      <a class="navbar-brand" href="{{ url_for('index') }}">
+        <i class="bi bi-shield-fill me-2" style="color:#E8171F;"></i>
+        <span>AVENGERS</span>
       </a>
-      <button class="navbar-toggler" type="button"
+      <button class="navbar-toggler border-secondary" type="button"
               data-bs-toggle="collapse" data-bs-target="#navMenu"
               aria-controls="navMenu" aria-expanded="false"
               aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto gap-1">
           <li class="nav-item">
             <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
                href="{{ url_for('index') }}">
@@ -43,7 +44,7 @@
           <li class="nav-item">
             <a class="nav-link {% if request.blueprint == 'superheroes' %}active{% endif %}"
                href="{{ url_for('superheroes.hero_list') }}">
-              <i class="bi bi-people-fill me-1"></i>Heroes
+              <i class="bi bi-people-fill me-1"></i>Avengers
             </a>
           </li>
         </ul>
@@ -57,12 +58,16 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer py-4 mt-auto bg-dark text-light">
-    <div class="container text-center">
-      <span class="text-muted">
-        <i class="bi bi-shield-shaded text-warning me-1"></i>
-        Superhero Universe &mdash; Flask Assignment &copy; 2026
-      </span>
+  <footer class="avengers-footer">
+    <div class="container">
+      <i class="bi bi-shield-fill me-2" style="color:#E8171F;"></i>
+      <span>AVENGERS</span>
+      <span class="mx-2" style="color:#333;">|</span>
+      Flask Assignment &copy; 2026
+      <span class="mx-2" style="color:#333;">|</span>
+      Images via
+      <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
+      (CC BY 2.0 / Public Domain)
     </div>
   </footer>
 
